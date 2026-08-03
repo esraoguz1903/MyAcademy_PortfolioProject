@@ -13,41 +13,41 @@ Bu proje, **ASP.NET Core 8.0 MVC** kullanılarak geliştirilmiş, tek katmanlı 
 
 ### Backend
 * **Framework:** ASP.NET Core 8.0 MVC
-* **ORM / Veritabanı Erişimi:** Entity Framework Core (Code-First)
+* **ORM / Veritabanı Erişimi:** Entity Framework Core (Code-First Yaklaşımı)
 * **Veritabanı:** MS SQL Server
 * **Mimari Yaklaşım:** Monolithic (Tek Katmanlı), ViewComponent tabanlı render mimarisi
 * **Güvenlik:** Cookie Authentication (Kimlik Doğrulama) & Authorization (Yetkilendirme)
 
 ### Frontend & UI
-* **CSS Frameworks:** Tailwind CSS (Modern Glassmorphism tasarım dili) & Bootstrap (Admin Paneli)
+* **CSS Frameworks:** Tailwind CSS (Modern Glassmorphism tasarım dili) & Bootstrap (Admin Paneli için)
 * **JavaScript:** Vanilla JS, Fetch API (AJAX asenkron istekler)
-* **Eklentiler:** SweetAlert2 (Kullanıcı dostu asenkron popuplar)
+* **Eklentiler (UI):** SweetAlert2 (Kullanıcı dostu asenkron popuplar)
 
 ---
 
-## ✨ Öne Çıkan Özellikler ve Mimarisi
+## ✨ Öne Çıkan Özellikler ve Geliştirmeler
 
 ### 1. Dinamik ViewComponent Mimarisi (Single-Page Frontend)
 Ön yüz, statik HTML sayfalarından değil; `DefaultController` üzerinden çağrılan **ViewComponent**'lerden oluşur. Hakkımda, Beceriler, Eğitim, Deneyimler, Hizmetler ve Projeler gibi tüm bölümler ayrı birer komponent olarak geliştirilmiş ve veritabanından anlık olarak beslenmektedir.
 
 ### 2. Kapsamlı Admin Paneli ve Dashboard
 Hazır bir şablon yerine tamamen özelleştirilmiş bir Admin Login ve Kontrol Paneli kurgulanmıştır.
-* **Dashboard İstatistikleri:** Sistemdeki toplam proje, toplam okunan/okunmayan mesaj, yetenek ve teknoloji sayılarının anlık LINQ sorguları ile görüntülendiği istatistik modülü.
-* **Tam CRUD İşlemleri:** Sisteme ait toplam **14 farklı veritabanı tablosu (Entity)** için uçtan uca Ekleme, Silme, Güncelleme ve Listeleme işlemleri.
+* **Dashboard İstatistikleri:** Sistemdeki toplam proje, toplam okunan/okunmayan mesaj, yetenek ve teknoloji sayılarının anlık (LINQ sorguları ile) görüntülendiği istatistik modülü.
+* **Tam CRUD İşlemleri:** Sisteme ait toplam **14 farklı veritabanı tablosu (Entity)** için uçtan uca Ekleme, Silme, Güncelleme ve Listeleme işlemleri (Controller ve View mimarisi).
 
 ### 3. Çoka-Çok (Many-to-Many) Veritabanı İlişkileri
 Projeler (`Project`) ve Yazılım Teknolojileri (`TechStack`) tabloları arasında çoka-çok ilişki kurularak `ProjectTechStack` ara tablosu (*Junction Table*) oluşturulmuştur. 
-* Her proje, geliştirilirken kullanılan birden fazla teknoloji etiketi ile (Örn: C#, ASP.NET Core, SQL) detay sayfasında listelenir.
-* Projelerin birden fazla görseli olabilmesi için `ProjectImage` ilişkisi (*One-to-Many*) kurgulanmış ve özel bir **Proje Galerisi** yönetimi sağlanmıştır.
+* Bu sayede her proje, geliştirilirken kullanılan birden fazla teknoloji etiketi ile (Örn: C#, ASP.NET Core, SQL) detay sayfasında listelenir.
+* Ayrıca her projenin birden fazla görseli olabilmesi için `ProjectImage` ilişkisi (*One-to-Many*) kurgulanmış ve özel bir **Proje Galerisi** yönetimi sağlanmıştır.
 
 ### 4. Asenkron Mesaj Yönetimi (SweetAlert2 & AJAX)
 Ziyaretçilerden gelen mesajlar (`UserMessage`) Admin panelinde listelenir:
 * Gelen mesajı okumak için tıklandığında sayfa yenilenmeden SweetAlert2 ile şık bir modal (popup) açılır.
-* Popup açıldığı anda arka planda Fetch API (AJAX) ile Controller'a bir `[HttpGet]` isteği gönderilir ve mesaj veritabanında anında **"Okundu"** olarak işaretlenir.
-* Mesajlar "Tümü", "Sadece Okunanlar" ve "Sadece Okunmayanlar" olmak üzere GET parametreleri üzerinden dinamik olarak filtrelenebilir.
+* Popup açıldığı saniye, arka planda Fetch API (AJAX) ile Controller'a bir `[HttpGet]` isteği fırlatılır ve mesaj veritabanında anında **"Okundu"** olarak işaretlenir.
+* Sistem, mesajları "Tümü", "Sadece Okunanlar" ve "Sadece Okunmayanlar" olmak üzere GET parametreleri üzerinden dinamik filtrelemeye olanak tanır.
 
 ### 5. Koşullu (Conditional) Render Mantığı
-Kullanıcı deneyimini (UX) korumak adına, veritabanında "Canlı Site Linki" veya "Proje Görseli" bulunmayan projelerde, ilgili butonlar ve resim kapsayıcıları HTML (Razor) tarafında `if-else` bloklarıyla dinamik olarak gizlenmektedir.
+Kullanıcı deneyimini (UX) korumak adına, veritabanında "Canlı Site Linki" veya "Proje Görseli" bulunmayan projelerde, butonların ve resim kapsayıcılarının HTML (Razor) tarafında `if-else` bloklarıyla gizlenmesi sağlanmıştır.
 
 ---
 
@@ -55,35 +55,31 @@ Kullanıcı deneyimini (UX) korumak adına, veritabanında "Canlı Site Linki" v
 
 Uygulama arka planda güçlü bir veri şemasına sahiptir:
 
-| Tablo Name | Açıklama |
+| Tablo Adı | Açıklama |
 | :--- | :--- |
 | **About** | Hakkımda yazısı ve ana profil görseli. |
-| **Admin** | Sisteme giriş yetkisi olan kullanıcı bilgileri. |
-| **Banner** | Hero (Karşılama) bölümündeki başlık ve alt metinler. |
+| **Admin** | Sisteme giriş yetkisi olan kullanıcıların bilgileri. |
+| **Banner** | Sitenin Hero (Karşılama) bölümündeki başlık ve alt metinler. |
 | **ContactInfo** | Adres, e-posta, telefon ve harita koordinatları. |
 | **Education & Experience** | Eğitim ve İş deneyimi kronolojisi. |
-| **Project & ProjectImage** | Proje detayları (Canlı link, GitHub linki) ve galeri görselleri. |
-| **TechStack & ProjectTechStack** | Teknolojiler ve projelerle olan ilişkileri. |
-| **Service & Skill** | Sunulan hizmetler ve yetenek yüzdeleri. |
+| **Project & ProjectImage** | Proje detayları (Canlı link, GitHub linki) ve projeye ait galeri görselleri. |
+| **TechStack & ProjectTechStack** | Kullanılan teknolojiler ve bu teknolojilerin projelere bağlanması. |
+| **Service & Skill** | Sunulan hizmetler ve yetenek çubukları. |
 | **Testimonial** | Müşteri/Yönetici referansları. |
-| **UserMessage** | İletişim formundan gelen ziyaretçi mesajları. |
+| **UserMessage** | İletişim formundan gelen okunmuş/okunmamış ziyaretçi mesajları. |
 
 ---
 
-## 🚀 Projeyi Yerelde Çalıştırma
+## 🚀 Projeyi Çalıştırma
 
-1. Projeyi bilgisayarınıza klonlayın:
-   ```bash
-   git clone [https://github.com/kullanici-adiniz/proje-adi.git](https://github.com/kullanici-adiniz/proje-adi.git)
-   appsettings.json içerisindeki SQL Server bağlantı dizesini (ConnectionStrings) kendi yerel veritabanınıza göre güncelleyin:
+1. **Projeyi klonlayın:**
+   `git clone https://github.com/kullanici-adiniz/proje-adi.git`
 
-2. Veritabanı Bağlantısını Düzenleyin:
-appsettings.json dosyası içerisindeki SQL Server bağlantı dizesini (ConnectionStrings) kendi yerel veritabanınıza göre güncelleyin:
-"ConnectionStrings": {
-  "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=MyAcademyPortfolioDb;Trusted_Connection=True;TrustServerCertificate=True;"
-}
+2. **Veritabanı bağlantısını düzenleyin:**
+   `appsettings.json` içerisindeki `ConnectionStrings` alanını kendi yerel SQL Server bilgilerinize göre güncelleyin.
 
-3. Veritabanını Oluşturun:
-Visual Studio içerisinde Package Manager Console (PMC) penceresini açın ve aşağıdaki komutu çalıştırarak Code-First tablolarınızı oluşturun:
-4. Update-Database
-Uygulamayı Başlatın: Projeyi IIS Express veya Kestrel üzerinden derleyip çalıştırabilirsiniz (ctrl+shift+w ile de çalıştırabilirsiniz)
+3. **Veritabanını oluşturun:**
+   Package Manager Console (PMC) üzerinden `Update-Database` komutunu çalıştırarak Code-First tablolarınızı oluşturun.
+
+4. **Projeyi başlatın:**
+   Visual Studio üzerinden `F5` tuşu ile veya IIS Express / Kestrel seçeneğiyle projeyi çalıştırın.
