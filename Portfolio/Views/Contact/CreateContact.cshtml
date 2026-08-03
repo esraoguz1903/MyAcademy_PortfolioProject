@@ -1,0 +1,23 @@
+﻿@model ContactInfo
+@{
+    ViewData["Title"] = "CreateContact";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+
+<form method="post">
+    <label>Mail</label>
+    <input type="text" asp-for="Email" class="form-control" required />
+    <br />
+    <label>Adres</label>
+    <input asp-for="Address" class="form-control" rows="5" required />
+    <br />
+    <label>Linkedin Url</label>
+    <input asp-for="LinkedinUrl" class="form-control" rows=5 required />
+    <br />
+    <label>Hithub Url</label>
+    <input asp-for="GithubUrl" class="form-control" rows=5 required />
+    <br />
+    <button class="btn btn-outline-dark">Kaydet</button>
+</form>
+

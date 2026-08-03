@@ -1,0 +1,34 @@
+﻿@model List<Skill>
+@{
+    ViewData["Title"] = "Yeteneklerim";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<table class="table table-hover table table-bordered">
+    <tr>
+        <th>Yetenek İsmi</th>
+        <th>Aktif Mi</th>
+        <th>İşlemler</th>
+
+    </tr>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.IsActive</td>
+                <td>
+                    <div style="display: flex; gap: 5px;">
+                        <a href="/Skill/DeleteSkill/@item.Id" class="btn btn-outline-danger">Sil</a>
+                        <a href="/Skill/UpdateSkill/@item.Id" class="btn btn-outline-info">Güncelle</a>
+                    </div>
+                </td>
+            </tr>
+        }
+       
+        
+    </tbody>
+</table>
+
+<a href="/Skill/CreateSkill/" class="btn btn-outline-dark">Yeni Yetenek Oluştur</a>
+

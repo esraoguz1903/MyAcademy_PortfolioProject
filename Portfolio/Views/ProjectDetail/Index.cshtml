@@ -1,0 +1,106 @@
+﻿@model Project
+
+@{
+    ViewData["Title"] = "Proje Detayları";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+<div class="pt-10 pb-16 px-gutter max-w-container-max mx-auto">
+
+    <a href="/Default/Index" class="inline-flex items-center gap-2 text-primary hover:text-on-primary-container transition-colors mb-8 font-label-sm">
+        <span class="material-symbols-outlined text-lg align-middle">arrow_back</span>
+        Ana Sayfaya Dön
+    </a>
+
+    <!-- KAPAK SLIDER BÖLÜMÜ (Hero Slider) -->
+
+    <div class="glass-card rounded-xl overflow-hidden mb-12 border border-outline-variant/10 shadow-2xl relative group">
+
+        <!-- Slider Kapsayıcısı (Yana kayacak olan alan) -->
+        <div class="flex w-full h-[350px] md:h-[450px] transition-transform duration-700 ease-in-out" id="hero-slider">
+            @foreach (var item in Model.ProjectImages)
+            {
+                <!-- Resim 1 -->
+                <div class="min-w-full h-full relative">
+                    <img src="@item.ImageUrl" class="w-full h-full object-cover" alt="Galeri 1" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+                </div>
+            }
+        </div>
+
+        <!-- Başlık ve Kısa Açıklama (Slider'ın üstünde sabit durur) -->
+        <div class="absolute bottom-0 left-0 p-8 md:p-12 w-full pointer-events-none">
+            <h1 class="font-headline-md text-4xl md:text-5xl text-on-background mb-4 font-extrabold tracking-tight">@Model.Name</h1>
+            <p class="font-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                @Model.Description
+            </p>
+        </div>
+
+        <!-- Slider Yön Okları (Sadece mouse üzerine gelince görünür) -->
+        <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-background/50 text-on-background p-3 rounded-full hover:bg-primary hover:text-on-primary opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <span class="material-symbols-outlined">arrow_back_ios_new</span>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-background/50 text-on-background p-3 rounded-full hover:bg-primary hover:text-on-primary opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <span class="material-symbols-outlined">arrow_forward_ios</span>
+        </button>
+    </div>
+
+    <!-- İÇERİK BÖLÜMÜ (Izgara Yapısı) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+
+        <!-- Sol Taraf: Sadece Uzun Yazı Kaldı -->
+        <div class="lg:col-span-2">
+            <section>
+                <h2 class="font-headline-md text-2xl mb-6 text-on-background border-b border-outline-variant/20 pb-4">Projenin Hikayesi</h2>
+                <div class="font-body-md text-on-surface-variant space-y-4 leading-relaxed opacity-90">
+                    <p>@Model.LongDescription</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sağ Taraf: Bilgiler ve Teknolojiler (Değişmedi) -->
+        <div class="lg:col-span-1">
+            <div class="glass-card p-8 rounded-xl sticky top-28 border border-outline-variant/10 shadow-xl">
+                <h3 class="font-headline-md text-xl mb-6 text-on-background">Hızlı Bakış</h3>
+                <div class="space-y-4 mb-8">
+                    @if (!string.IsNullOrEmpty(Model.LiveUrl))
+                    {
+                        <a href="@Model.LiveUrl" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 bg-primary text-on-primary rounded-lg font-label-sm hover:opacity-90 transition-opacity active:scale-95 shadow-md shadow-primary/20">
+                            <span class="material-symbols-outlined text-xl">language</span>
+                            Canlı Siteyi İncele
+                        </a>
+                    }
+                    <a href="@Model.GithubUrl" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 border border-outline-variant text-on-surface rounded-lg font-label-sm hover:bg-surface-variant transition-colors active:scale-95">
+                        <span class="material-symbols-outlined text-xl">code</span>
+                        Kaynak Kodları (GitHub)
+                    </a>
+                </div>
+               
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Slider'ı Çalıştıran JavaScript Kodu -->
+<script>
+    let currentSlide = 0;
+    const slider = document.getElementById('hero-slider');
+    const totalSlides = slider.children.length;
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateSlider();
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    }
+
+    function updateSlider() {
+        // Her resim %100 genişlikte olduğu için, bulunduğumuz slayt numarası kadar sola kaydırıyoruz
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+</script>
+

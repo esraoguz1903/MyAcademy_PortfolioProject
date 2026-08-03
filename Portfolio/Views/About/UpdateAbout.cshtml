@@ -1,0 +1,70 @@
+﻿@model About
+@{
+    ViewData["Title"] = "Hakkımızda Güncelle";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id"/>
+    <label>Başlık</label>
+    <input type="text" asp-for="Title" class="form-control" required />
+    <br />
+    <label>Açıklama</label>
+    <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+    <br />
+    <label class="block mb-2 font-medium text-on-surface">Görsel Seçiniz</label>
+    <!-- Sürükle Bırak / Tıklama Alanı -->
+    <div class="flex items-center justify-center w-full mb-6">
+        <label for="dropzone-file" class="flex flex-col items-center justify-center w-full min-h-48 border-2 border-outline-variant border-dashed rounded-xl cursor-pointer bg-surface-container hover:bg-surface-container-high transition-all duration-300 relative overflow-hidden p-4">
+
+            <!-- 1. Varsayılan Yükleme İkonu ve Yazılar -->
+            <div id="upload-prompt" class="flex flex-col items-center justify-center pt-5 pb-6">
+                <span class="material-symbols-outlined text-5xl text-primary mb-3 opacity-80">cloud_upload</span>
+                <p class="mb-2 text-body-md text-on-surface">
+                    <span class="font-semibold text-primary">Yüklemek için tıklayın</span>
+                </p>
+                <p class="text-label-sm text-on-surface-variant">PNG, JPG, JPEG (Görselinizi buraya bırakın)</p>
+            </div>
+
+            <!-- 2. Önizleme Alanı (Eğer veritabanında resim varsa doğrudan bunu gösterir) -->
+            <div id="preview-container" class="flex flex-col items-center justify-center w-full @(string.IsNullOrEmpty(Model?.ImageUrl) ? "hidden" : "")">
+                <img id="image-preview" src="@Model?.ImageUrl" alt="Mevcut Görsel" class="max-h-36 rounded-lg object-contain mb-2 shadow-sm" />
+                <p id="file-name" class="text-sm font-medium text-primary text-center truncate max-w-full px-2">
+                    @(string.IsNullOrEmpty(Model?.ImageUrl) ? "" : "Mevcut Görsel")
+                </p>
+                <span class="text-xs text-gray-500 mt-1">(Değiştirmek için tıklayın)</span>
+            </div>
+
+            <!-- Gizli Input -->
+            <input id="dropzone-file" type="file" name="file" class="hidden" accept="image/png, image/jpeg, image/jpg" />
+        </label>
+    </div>
+
+    <!-- Önizleme için JavaScript -->
+    <script>
+        document.getElementById('dropzone-file').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    // Görsel önizleme src'sini ayarla
+                    document.getElementById('image-preview').src = event.target.result;
+                    // Dosya adını yazdır
+                    document.getElementById('file-name').textContent = file.name;
+
+                    // Varsayılan yazıyı gizle, önizlemeyi göster
+                    document.getElementById('upload-prompt').classList.add('hidden');
+                    document.getElementById('preview-container').classList.remove('hidden');
+                    document.getElementById('preview-container').classList.add('flex');
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+    <button class="btn btn-outline-dark">Güncelle</button>
+</form>
+
+

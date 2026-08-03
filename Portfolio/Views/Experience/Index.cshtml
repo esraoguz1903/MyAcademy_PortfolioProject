@@ -1,0 +1,50 @@
+﻿@model List<Experience>
+@{
+    ViewData["Title"] = "Deneyimlerim";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+@if (Model != null)
+{
+    <table class="table table-hover table table-bordered">
+
+        <tr>
+
+            <th>Unvan</th>
+            <th>Açıklama</th>
+            <th>Şirket</th>
+            <th>Başlangıc Yılı</th>
+            <th>Bitiş Yılı</th>
+            <th>İşlemler</th>
+
+        </tr>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.Company </td>
+                    <td>@item.StartYear</td>
+                    <td>@item.EndYear</td>
+                    <td>
+                        <div style="display: flex; gap: 5px;">
+                            <a href="/Experience/DeleteExperience/@item.Id" class="btn btn-outline-danger">Sil</a>
+                            <a href="/Experience/UpdateExperience/@item.Id" class="btn btn-outline-info">Güncelle</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+
+    </table>
+}
+else
+{
+    <div class="alert alert-info"><strong>Henüz Eğitim Bilgisi Eklenmemiş</strong></div>
+    <br />
+    <a href="/Experience/CreateExperience/" class="btn btn-outline-primary">Yeni Eğitim Ekle</a>
+}
+
+
+

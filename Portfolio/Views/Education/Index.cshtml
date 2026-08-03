@@ -1,0 +1,44 @@
+﻿@model List<Education>
+@{
+    ViewData["Title"] = "Eğitimlerim";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<table class="table table-hover table table-bordered">
+    <tr>
+
+        <th>Okul Adı</th>
+        <th>Bölüm Adı</th>
+        <th>Ortalama</th>
+        <th>Başlangıc Yılı</th>
+        <th>Bitiş Yılı</th>
+        <th>Açıklama</th>
+        <th>İşlemler</th>
+
+    </tr>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SchoolName</td>
+                <td>@item.Department</td>
+                <td>@item.GPA</td>
+                <td>@item.StartYear</td>
+                <td>@item.GraduationYear</td>
+                <td>@item.Description</td>
+
+                <td>
+                    <div style="display: flex; gap: 5px;">
+                        <a href="/Education/DeleteEducation/@item.Id" class="btn btn-outline-danger">Sil</a>
+                        <a href="/Education/UpdateEducation/@item.Id" class="btn btn-outline-info">Güncelle</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Education/CreateEducation/" class="btn btn-outline-primary">Yeni Eğitim Ekle</a>
+
+
+

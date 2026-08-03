@@ -1,0 +1,30 @@
+﻿@model ContactInfo
+@{
+    ViewData["Title"] = "İletişim Bilgilerini Güncelle";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <label>Mail</label>
+    <input type="text" name="Email" class="form-control" asp-for="Email" />
+    <span class="text-danger" asp-validation-for="Email"></span>
+    <br />
+
+    <label>Adres</label>
+    <input type="text" name="Address" class="form-control" asp-for="Address" />
+    <span class="text-danger" asp-validation-for="Address"></span>
+    <br />
+   
+    <label>Linkedin Url</label>
+    <input type="text" name="LinkedinUrl" class="form-control" asp-for="LinkedinUrl" />
+    <span class="text-danger" asp-validation-for="LinkedinUrl"></span>
+    <br />
+    
+    <label>Github Url</label>
+    <input type="text" name="GithubUrl" class="form-control" asp-for="GithubUrl" />
+    <span class="text-danger" asp-validation-for="GithubUrl"></span>
+    <br />
+    <button class="btn btn-outline-primary">Güncelle</button>
+</form>
+

@@ -1,0 +1,86 @@
+﻿
+@*
+    Admin Layout Sidebar 
+*@
+
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface-lowest border-r border-outline-variant flex flex-col py-lg z-50">
+    <div class="px-md mb-xl">
+        <h2 class="font-h2 text-h2 font-bold text-primary">Portfolyo Admin Paneli</h2>
+        <p class="text-on-surface-variant font-label-sm mt-xs">Yönetim Sayfası</p>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <!-- Dashboard (Inactive) -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Dashboard/Index/">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-md text-label-md">Gösterge Paneli</span>
+        </a>
+        <!-- Banner -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Banner/Index/">
+            <span class="material-symbols-outlined">domino_mask</span>
+            <span class="font-label-md text-label-md">Banner</span>
+        </a>
+        <!-- Projects (Active) -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Project/Index">
+            <span class="material-symbols-outlined">folder_check</span>
+            <span class="font-label-md text-label-md">Projelerim</span>
+        </a>
+        <!-- Teknolojiler  -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/TechStack/Index/">
+            <span class="material-symbols-outlined">view_list</span>
+            <span class="font-label-md text-label-md">Teknolojiler</span>
+        </a>
+        <!-- Projedeki Teknolojiler -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/ProjectTechStacks/Index">
+            <span class="material-symbols-outlined">stack</span>
+            <span class="font-label-md text-label-md">Projelerimdeki Teknolojiler</span>
+        </a>
+        <!-- Hakkımızda -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/About/Index/">
+            <span class="material-symbols-outlined">article_person</span>
+            <span class="font-label-md text-label-md">Hakkımda</span>
+        </a>
+        <!-- Service -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Service/Index">
+            <span class="material-symbols-outlined">service_toolbox</span>
+            <span class="font-label-md text-label-md">Hizmetlerim</span>
+        </a>
+        <!-- Experience -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Skill/Index/">
+            <span class="material-symbols-outlined">award_star</span>
+            <span class="font-label-md text-label-md">Yeteneklerim</span>
+        </a>
+        <!-- Education -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Education/Index/">
+            <span class="material-symbols-outlined">school</span>
+            <span class="font-label-md text-label-md">Eğitimlerim</span>
+        </a>
+        <!-- Experience -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Experience/Index/">
+            <span class="material-symbols-outlined">work_history</span>
+            <span class="font-label-md text-label-md">Deneyimlerim</span>
+        </a>
+        <!-- Contact Info -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Contact/Index/">
+            <span class="material-symbols-outlined">contact_page</span>
+            <span class="font-label-md text-label-md">İletişim Bilgilerim</span>
+        </a>
+        <!-- Messages -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/UserMessage/ListMessage/">
+            <span class="material-symbols-outlined">mail</span>
+            <span class="font-label-md text-label-md">Gelen Mesajlar</span>
+        </a>
+        <!-- Logout -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Auth/Logout/">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-label-md text-label-md">Çıkış Yap</span>
+        </a>
+    </nav>
+    <div class="mt-auto px-md flex items-center gap-md pt-lg border-t border-outline-variant">
+        <img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a senior project manager with a friendly expression, wearing a navy blue blazer against a neutral office background. The lighting is soft and professional, emphasizing a modern corporate aesthetic with high-quality, high-key values." src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNgn212Iu-Jj7Q6Hls-rSB7xQi6O1vNYRI9p6ScyHUJ4MdkwW2tneLld0&s=10" />
+        <div>
+            <p class="font-label-md text-label-md font-bold text-on-surface">@ViewBag.fullName</p>
+            <p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Admin</p>
+        </div>
+    </div>
+</aside>

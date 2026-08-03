@@ -1,0 +1,35 @@
+﻿@model Experience
+@{
+    ViewData["Title"] = "Yeni Deneyim Ekle";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<form method="post">
+    <label>Unvan</label>
+    <input type="text" name="Title" class="form-control" asp-for="Title" />
+    <span class="text-danger" asp-validation-for="Title"></span>
+    <br />
+
+    <label>Açıklama</label>
+    <input type="text" name="Description" class="form-control" asp-for="Description" />
+    <span class="text-danger" asp-validation-for="Description"></span>
+    <br />
+
+    <label>Şirket</label>
+    <textarea type="text" name="Company" class="form-control" asp-for="Company" rows="3"></textarea>
+    <span class="text-danger" asp-validation-for="Company"></span>
+    <br />
+
+    <label>Başlangıç Yılı</label>
+    <input type="text" name="StartYear" class="form-control" asp-for="StartYear" />
+    <span class="text-danger" asp-validation-for="StartYear"></span>
+    <br />
+
+    <label>Bitiş Yılı</label>
+    <input type="text" name="EndYear" class="form-control" asp-for="EndYear" />
+    <span class="text-danger" asp-validation-for="EndYear"></span>
+    <br />
+
+    <button class="btn btn-outline-dark">Kaydet</button>
+</form>
+

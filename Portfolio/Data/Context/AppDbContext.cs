@@ -20,5 +20,9 @@ namespace Portfolio.Data.Context
         public DbSet<Skill> Skills { get; set; }
         public DbSet<TechStack> TechStacks { get; set; }
         public DbSet<Testimonial> Testimonials { get; set; }
+        public DbSet<ProjectTechStack> ProjectTechStacks { get; set; }
+        public DbSet<UserMessage> UserMessages { get; set; }
+        public DbSet<Admin> Admins { get; set; }
+        public DbSet<ProjectImage> ProjectImages { get; set; }
     }
 }

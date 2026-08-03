@@ -1,0 +1,135 @@
+﻿@model List<UserMessage>
+@{
+    ViewData["Title"] = "Gelen Mesajlar";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+    int count = 0;
+}
+
+<!-- Mesajlar Tablosu Kartı -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+    @* <!-- Filtreleme Formu -->
+    <form method="get" action="/UserMessage/ListMessage" class="form-inline mb-3 d-flex gap-2">
+        <select name="isRead" class="form-control" style="width: 200px;">
+            <option value="">-- Tümü --</option>
+            <option value="true">Sadece Okunanlar</option>
+            <option value="false">Sadece Okunmayanlar</option>
+        </select>
+        <button type="submit"  class="btn btn-primary">Filtrele</button>
+    </form> *@
+    <!-- Filtreleme Bölümü (Sağa Yaslı ve Ortalı) -->
+    <div class="d-flex justify-content-end align-items-center mb-3">
+        <form method="get" action="/UserMessage/ListMessage" class="form-inline d-flex align-items-center" style="gap: 10px;">
+            <span class="font-weight-bold text-gray-800">Filtrele: </span>
+
+            <select name="isRead" class="form-control form-control-sm shadow-sm" style="width: 200px;">
+                <option value="">-- Tümü --</option>
+                <option value="true">Sadece Okunanlar</option>
+                <option value="false">Sadece Okunmayanlar</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary btn-sm shadow-sm">Uygula</button>
+
+        </form>
+    </div>
+    <!-- Tablo Alanı -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-container border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+                    <th class="px-6 py-4 w-16">#</th>
+                    <th class="px-6 py-4">Gönderen</th>
+                    <th class="px-6 py-4">E-posta</th>
+                    <th class="px-6 py-4">Mesaj Özeti</th>
+                    <th class="px-6 py-4">Okunma Durumu</th>
+                    <th class="px-6 py-4 text-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/50">
+
+                @foreach (var item in Model)
+                {
+                    count++;
+                    <tr class="hover:bg-surface-container/50 transition-colors group">
+                        <!-- Sayaç -->
+                        <td class="px-6 py-4 text-body-md text-on-surface-variant">@count</td>
+
+                        <!-- Gönderen Adı -->
+                        <td class="px-6 py-4">
+                            <div class="font-label-sm text-on-surface font-semibold">@item.Name</div>
+                        </td>
+
+                        <!-- E-posta Adresi -->
+                        <td class="px-6 py-4 text-body-md text-on-surface-variant">
+                            @item.Email
+                        </td>
+
+                        <!-- Mesaj Özeti (Çok uzunsa 3 nokta koyar: truncate) -->
+                        <td class="px-6 py-4 text-body-md text-on-surface-variant max-w-xs truncate">
+                            @item.MessageBody
+                        </td>
+                        <!--okundu mu-->
+                        <td class="px-6 py-4 text-body-md text-on-surface-variant max-w-xs truncate">
+                            @if (@item.IsRead == false)
+                            {
+                                <span class="badge bg-success text-white">Okunmadı</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Okundu</span>
+                            }
+                        </td>
+
+                        <!-- İşlem Butonları (Hover olunca belirginleşir) -->
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-2 opacity-50 group-hover:opacity-100 transition-opacity">
+                                <!-- Oku Butonu -->
+                                <button type="button" class="btn btn-sm btn-primary text-white"
+                                        data-id="@item.Id"
+                                        data-name="@item.Name"
+                                        data-subject="@item.Email"
+                                        data-content="@item.MessageBody"
+                                        onclick="openMessageModal(this)">
+                                    <i class="fas fa-eye"></i> Oku
+                                </button>
+                                <!-- Sil Butonu -->
+                                <a href="/UserMessage/DeleteMessage/@item.Id" class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors" title="Sil">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function openMessageModal(button) {
+        var id = button.getAttribute("data-id");
+        var name = button.getAttribute("data-name");
+        var subject = button.getAttribute("data-subject");
+        var content = button.getAttribute("data-content");
+
+        // 1. Arka planda gizlice veritabanını "Okundu" yap
+        fetch('/UserMessage/IsRead/' + id);
+
+        // 2. SweetAlert (Popup) aç
+        Swal.fire({
+            title: subject,
+            html: `<div style="text-align: left;">
+                      <p class="text-muted mb-2"><b>Gönderen:</b> ${name}</p>
+                      <hr>
+                      <p style="white-space: pre-wrap; margin-top: 15px;">${content}</p>
+                   </div>`,
+            icon: 'info',
+            confirmButtonText: 'Kapat',
+            confirmButtonColor: '#3085d6'
+        }).then((result) => {
+            // KRİTİK NOKTA: Kullanıcı Kapat butonuna bastığı an burası çalışır!
+            // Sayfayı otomatik olarak yeniler.
+            window.location.reload();
+        });
+    }
+</script>

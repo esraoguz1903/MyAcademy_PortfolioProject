@@ -1,0 +1,21 @@
+﻿@model TechStack
+@{
+    ViewData["Title"] = "CreateTechStack";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<form method="post">
+    <label>Teknoloji Adı</label>
+    <input type="text" name="Name" class="form-control" asp-for="Name" />
+    <span class="text-danger" asp-validation-for="Name"></span>
+    <br />
+
+    <label>Kategori</label>
+    <select asp-for="Category" asp-items="Html.GetEnumSelectList<TechCategory>()" class="form-control">
+        <option value="">Lütfen bir kategori seçiniz...</option>
+    </select>
+    <br />
+
+    <button class="btn btn-outline-dark">Kaydet</button>
+</form>
+

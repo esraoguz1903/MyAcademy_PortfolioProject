@@ -1,0 +1,44 @@
+﻿@model List<TechStack>
+@{
+    ViewData["Title"] = "Teknolojiler";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+<form method="get" action="/TechStack/Index" class="form-inline mb-3 d-flex gap-2">
+    <!-- Dropdown name parametresi Controller'daki parametre adı ile AYNISI (category) olmalı! -->
+    <select name="category" class="form-control" style="width: 200px;">
+        <option value="">-- Tüm Kategoriler --</option>
+        <option value="Frontend">Frontend</option>
+        <option value="Backend">Backend</option>
+        <option value="Database">Database</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Filtrele</button>
+</form>
+<table class="table table-hover table table-bordered">
+
+    <tr>
+
+        <th>Teknoloji Adı</th>
+        <th>Kategorisi</th>
+        <th>İşlemler</th>
+
+    </tr>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Category</td>
+                <td>
+                    <div style="display: flex; gap: 5px;">
+                        <a href="/TechStack/DeleteTechStack/@item.Id" class="btn btn-outline-danger">Sil</a>
+                        <a href="/TechStack/UpdateTechStack/@item.Id" class="btn btn-outline-info">Güncelle</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+
+</table>
+
+<a href="/TechStack/CreateTechStack/" class="btn btn-outline-primary">Yeni Teknoloji Ekle</a>
